@@ -1,0 +1,710 @@
+{
+ "desktop": {
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "scenes": {
+   "trua": {
+    "muot": {
+     "fps": 152.7,
+     "worst": 18,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.05,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 15,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 139.4,
+     "worst": 26,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.08,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 23,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 160.6,
+     "worst": 26,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.12,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 49,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "",
+      "tier": "Đẹp"
+     }
+    },
+    "dep-gpu": {
+     "fps": 122.2,
+     "worst": 36,
+     "gpu": true,
+     "v81l": {
+      "ms": 0.17,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 46,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "",
+      "tier": "Đẹp + GPU"
+     }
+    }
+   },
+   "hoanghon": {
+    "muot": {
+     "fps": 164.3,
+     "worst": 25,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.09,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 15,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 129.6,
+     "worst": 35,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.13,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 26,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(255,216,214)",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 116.7,
+     "worst": 30,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.14,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 46,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(255,216,214)",
+      "tier": "Đẹp"
+     }
+    },
+    "dep-gpu": {
+     "fps": 129.1,
+     "worst": 28,
+     "gpu": true,
+     "v81l": {
+      "ms": 0.2,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 47,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(255,216,214)",
+      "tier": "Đẹp + GPU"
+     }
+    }
+   },
+   "dem": {
+    "muot": {
+     "fps": 143.1,
+     "worst": 30,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.11,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 16,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(255,216,214)",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 83.7,
+     "worst": 42,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.15,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 22,
+      "ff": 5,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(228,240,255)",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 104.3,
+     "worst": 38,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.26,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 45,
+      "ff": 11,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(228,240,255)",
+      "tier": "Đẹp"
+     }
+    },
+    "dep-gpu": {
+     "fps": 93.2,
+     "worst": 54,
+     "gpu": true,
+     "v81l": {
+      "ms": 0.15,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 46,
+      "ff": 11,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(228,240,255)",
+      "tier": "Đẹp + GPU"
+     }
+    }
+   },
+   "mua": {
+    "muot": {
+     "fps": 143.1,
+     "worst": 29,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.04,
+      "rain": 44,
+      "snow": 0,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(228,240,255)",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 172.2,
+     "worst": 16,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.08,
+      "rain": 75,
+      "snow": 0,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(255,237,211)",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 154.8,
+     "worst": 16,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.06,
+      "rain": 119,
+      "snow": 0,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(255,237,211)",
+      "tier": "Đẹp"
+     }
+    },
+    "dep-gpu": {
+     "fps": 159.4,
+     "worst": 30,
+     "gpu": true,
+     "v81l": {
+      "ms": 0.06,
+      "rain": 108,
+      "snow": 0,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(255,237,211)",
+      "tier": "Đẹp + GPU"
+     }
+    }
+   },
+   "thu": {
+    "muot": {
+     "fps": 129.2,
+     "worst": 32,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.11,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 28,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(255,237,211)",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 108.4,
+     "worst": 50,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.18,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 46,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 95.2,
+     "worst": 34,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.22,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 93,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "",
+      "tier": "Đẹp"
+     }
+    },
+    "dep-gpu": {
+     "fps": 115.4,
+     "worst": 30,
+     "gpu": true,
+     "v81l": {
+      "ms": 0.18,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 92,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "",
+      "tier": "Đẹp + GPU"
+     }
+    }
+   },
+   "tuyet": {
+    "muot": {
+     "fps": 134.1,
+     "worst": 28,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.1,
+      "rain": 0,
+      "snow": 116,
+      "leaf": 4,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 133.1,
+     "worst": 26,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.14,
+      "rain": 0,
+      "snow": 256,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(249,251,255)",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 114,
+     "worst": 51,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.15,
+      "rain": 0,
+      "snow": 427,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(249,251,255)",
+      "tier": "Đẹp"
+     }
+    },
+    "dep-gpu": {
+     "fps": 95.5,
+     "worst": 50,
+     "gpu": true,
+     "v81l": {
+      "ms": 0.31,
+      "rain": 0,
+      "snow": 421,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": true,
+      "mul": "rgb(249,251,255)",
+      "tier": "Đẹp + GPU"
+     }
+    }
+   }
+  },
+  "errors": []
+ },
+ "phone": {
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "scenes": {
+   "trua": {
+    "muot": {
+     "fps": 10.9,
+     "worst": 205,
+     "gpu": false,
+     "v81l": {
+      "ms": 1.01,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 7,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 16.4,
+     "worst": 130,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.61,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 13,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 15.2,
+     "worst": 131,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.68,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 25,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "",
+      "tier": "Đẹp"
+     }
+    }
+   },
+   "hoanghon": {
+    "muot": {
+     "fps": 25.2,
+     "worst": 79,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.31,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 5,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(255,216,214)",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 20.8,
+     "worst": 137,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.55,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 12,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(255,216,214)",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 16.1,
+     "worst": 162,
+     "gpu": false,
+     "v81l": {
+      "ms": 1.35,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 23,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(255,216,214)",
+      "tier": "Đẹp"
+     }
+    }
+   },
+   "dem": {
+    "muot": {
+     "fps": 26.5,
+     "worst": 79,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.23,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 9,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(228,240,255)",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 28.1,
+     "worst": 69,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.6,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 14,
+      "ff": 3,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(228,240,255)",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 25,
+     "worst": 69,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.64,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 22,
+      "ff": 6,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(228,240,255)",
+      "tier": "Đẹp"
+     }
+    }
+   },
+   "mua": {
+    "muot": {
+     "fps": 25.1,
+     "worst": 95,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.21,
+      "rain": 15,
+      "snow": 0,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(255,237,211)",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 27.7,
+     "worst": 69,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.3,
+      "rain": 30,
+      "snow": 0,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(255,237,211)",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 27.8,
+     "worst": 87,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.33,
+      "rain": 53,
+      "snow": 0,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(255,237,211)",
+      "tier": "Đẹp"
+     }
+    }
+   },
+   "thu": {
+    "muot": {
+     "fps": 31,
+     "worst": 74,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.26,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 13,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 19.4,
+     "worst": 120,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.42,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 25,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 20.7,
+     "worst": 201,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.61,
+      "rain": 0,
+      "snow": 0,
+      "leaf": 49,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "",
+      "tier": "Đẹp"
+     }
+    }
+   },
+   "tuyet": {
+    "muot": {
+     "fps": 15.7,
+     "worst": 128,
+     "gpu": false,
+     "v81l": {
+      "ms": 0.4,
+      "rain": 0,
+      "snow": 62,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(249,251,255)",
+      "tier": "Mượt"
+     }
+    },
+    "canbang": {
+     "fps": 18.4,
+     "worst": 222,
+     "gpu": false,
+     "v81l": {
+      "ms": 1.36,
+      "rain": 0,
+      "snow": 134,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(249,251,255)",
+      "tier": "Cân bằng"
+     }
+    },
+    "dep": {
+     "fps": 18.2,
+     "worst": 104,
+     "gpu": false,
+     "v81l": {
+      "ms": 1.01,
+      "rain": 0,
+      "snow": 235,
+      "leaf": 0,
+      "ff": 0,
+      "lights": 0,
+      "lut": false,
+      "mul": "rgb(249,251,255)",
+      "tier": "Đẹp"
+     }
+    }
+   }
+  },
+  "errors": []
+ }
+}
