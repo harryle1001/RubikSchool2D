@@ -206,7 +206,7 @@ const ROOF = {red:['r0', 'r0', 'r1', 'a1'], blue:['w0', 'w1', 'w2', 'w3'], green
 function house(rc, shop, st){
   st = st || 0; const s = new Spr(98, 104), R = ROOF[rc], top = st === 2 ? 22 : 10;
   for(let y = top; y <= 50; y++){ const ins = Math.round((50 - y)*.28), x0 = 4 + ins, x1 = 94 - ins, row = (y - top) % 7;
-    for(let x = x0; x <= x1; x++){ let k = row === 6 ? 1 : row === 0 ? 3 : 2; if(row !== 6 && ((x + ((y - top)/7|0)*4) % 9 === 0)) k = 1; if(x < 30 && k === 2 && dith(x, y) < .35) k = 3; if(x > 72 && k === 2 && dith(x, y) < .3) k = 1; s.set(x, y, R[k]); } }
+    for(let x = x0; x <= x1; x++){ let k = row === 6 ? 1 : row === 0 ? 3 : 2; if(row !== 6 && ((x + ((y - top)/7|0)*6) % 16 === 0)) k = 1; if(k === 2 && x < 24) k = 3; else if(k === 2 && x > 76) k = 1; s.set(x, y, R[k]); } }   // mái sáng bên trái, tối bên phải (không chấm caro)
   s.rect(4, 51, 91, 3, R[0]); if(st !== 2){ s.rect(70, 12, 8, 14, 't1'); s.rect(70, 12, 2, 14, 't2'); s.rect(69, 11, 10, 2, 't0'); }
   if(st === 1){ s.blob(49, 32, 7, 7, ['e0', 'e1', 'e2', 'e3']); s.blob(49, 32, 5, 5, ['w1', 'w2', 'w3', 'w3']); }   // cửa sổ tròn trên mái
   for(let y = 54; y <= 99; y++) for(let x = 10; x <= 88; x++){ const brick = (y - 54) % 8 === 7 || ((x + (((y - 54) >> 3) % 2)*6) % 12 === 0 && (y - 54) % 8 !== 7); s.set(x, y, x === 10 ? 'n3' : x >= 86 ? 's1' : brick && dith(x, y) < .6 ? 's2' : 's3'); }
