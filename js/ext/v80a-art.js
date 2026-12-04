@@ -113,7 +113,7 @@ function v80aStrip(S, rows){
       let dl = m === (L >> 8) ? (L & 255) - mode[m] : 0, sh = 0;
       // bờ nước: bọt trắng đứt quãng sát bờ + dải nước nông sáng hơn (2–4px)
       if(m === V80A_WATER && edgeOn){ let dd = 0; for(let d = 1; d <= 4 && !dd; d++){ if((y - d >= 0 && v80aShore(lvx[i - d*W] >> 8)) || (x - d >= 0 && v80aShore(lvx[i - d] >> 8)) || (x + d < W && v80aShore(lvx[i + d] >> 8))) dd = d; }
-        if(dd === 1 && ((colC[x]*7 + wy*3 + (colW[x] >> 2)) % 5) > 1){ u[i] = ramps[m][3]; continue; }
+        if(dd === 1 && ((((colC[x]*7 + (wy >> 3)*13) >>> 0) % 7) < 3)){ u[i] = ramps[m][3]; continue; }
         if(dd){ sh = 1; dl = 0; } }
       // cát ướt: dải 1–3px sát mép nước tối hơn một bậc
       if(m === V80A_SAND && edgeOn){ for(let d = 1; d <= 3; d++){ if((bot && y + d < RH && (lvx[i + d*W] >> 8) === V80A_WATER) || (x - d >= 0 && (lvx[i - d] >> 8) === V80A_WATER) || (x + d < W && (lvx[i + d] >> 8) === V80A_WATER)){ sh = -1; dl = 0; break; } }
@@ -151,8 +151,8 @@ function v80aRemap(g, x0, y0, w, h, lod){ const S = v80aPrep(g, x0, y0, w, h, lo
 // ---------- v81: ranh giới cỏ/cát/nước lượn tự nhiên (uốn nền) ----------
 // Mép thẳng như kẻ thước (bờ biển, bãi cát, mép cỏ) → mỗi điểm cỏ/cát/nước lấy chất liệu ở vị trí lệch theo sóng nhiễu của toạ độ thế giới
 // (lệch ngang theo y, lệch dọc theo x). Chỉ đổi giữa 3 chất liệu này với nhau — đường, khu, toà nhà giữ nguyên.
-const V80A_WX = 40, V80A_WY = 12, V80A_MG = 56;
-function v80aWarpX(wy){ return Math.round(Math.sin(wy*.013 + 1.7)*V80A_WX*.35 + Math.sin(wy*.047 + .3)*V80A_WX*.4 + Math.sin(wy*.13 + 2.1)*V80A_WX*.25); }
+const V80A_WX = 80, V80A_WY = 12, V80A_MG = 96;
+function v80aWarpX(wy){ return Math.round(Math.sin(wy*.0061 + 1.7)*V80A_WX*.45 + Math.sin(wy*.019 + .3)*V80A_WX*.35 + Math.sin(wy*.067 + 2.1)*V80A_WX*.2); }
 function v80aWarpY(wx){ return Math.round(Math.sin(wx*.029 + .9)*V80A_WY*.55 + Math.sin(wx*.077 + 2.6)*V80A_WY*.3 + Math.sin(wx*.21 + 1.2)*V80A_WY*.15); }
 function v80aWarp(S, lv, lw, ra, RH){
   const W = S.W, inv = S.inv, e = S.M[4], f = S.M[5], ref = v80aRefs(), G = V80A_GRASS, SA = V80A_SAND, WA = V80A_WATER, sc = S.a;

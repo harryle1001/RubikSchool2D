@@ -79,10 +79,10 @@ function tile(mat, v, frame){
     let k = b; if(nz + d*.32 > hi) k = b + 1; else if(nz - d*.32 < lo) k = b - 1; put(x, y, k); }
   const r = rng(seed*31 + 7);
   if(mat === 'grass' || mat === 'grassThu'){   // ngọn cỏ: sáng ở trên, tối ở dưới (nắng trên-trái)
-    const nb = v < 2 ? 2 : 1; for(let i = 0; i < nb; i++){ const x = 3 + (r()*(T - 7))|0, y = 3 + (r()*(T - 7))|0; put(x, y, b + 1); put(x, y + 1, b + 1); }
+    const nb = v === 0 ? 2 : 1; for(let i = 0; i < nb; i++){ const x = 3 + (r()*(T - 7))|0, y = 3 + (r()*(T - 7))|0; put(x, y, b + 1); put(x, y + 1, b + 1); }
   }
   if(mat === 'dirt'){ for(let i = 0; i < 7 + v; i++){ const x = r()*T|0, y = r()*T|0; put(x, y, b + 1); put(x + 1, y, b + 1); put(x, y + 1, b - 1); put(x + 1, y + 1, b - 2); } }
-  if(mat === 'sand'){ for(let i = 0; i < 2 - (v >> 1); i++){ const x = r()*T|0, y = r()*T|0; put(x, y, b - 1); put(x + 1, y, b + 1); } }
+  if(mat === 'sand'){ for(let i = 0; i < (v === 0 ? 1 : 0); i++){ const x = r()*T|0, y = r()*T|0; put(x, y, b - 1); put(x + 1, y, b + 1); } }
   if(mat === 'snow'){ for(let i = 0; i < 6; i++){ const x = r()*T|0, y = r()*T|0; put(x, y, b + 1); put(x + 1, y, b + 1); put(x, y + 1, b - 1); } }
   if(mat === 'stone'){   // đá lát: lưới 4×4 lệch nhẹ, mạch vữa tối, mặt đá sáng trên-trái
     const C = 4, s = T/C, pts = []; for(let j = 0; j < C; j++) for(let i = 0; i < C; i++) pts.push([i*s + s/2 + (hash(i, j, seed) - .5)*s*.45 + (j % 2)*s*.5, j*s + s/2 + (hash(j, i, seed + 1) - .5)*s*.4]);
