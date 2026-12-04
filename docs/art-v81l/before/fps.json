@@ -1,0 +1,250 @@
+{
+ "desktop": {
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "scenes": {
+   "trua": {
+    "muot": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "canbang": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep-gpu": {
+     "fps": 60.3,
+     "worst": 17,
+     "gpu": true,
+     "v81l": null
+    }
+   },
+   "hoanghon": {
+    "muot": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "canbang": {
+     "fps": 41,
+     "worst": 650,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep": {
+     "fps": 56.9,
+     "worst": 183,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep-gpu": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": true,
+     "v81l": null
+    }
+   },
+   "dem": {
+    "muot": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "canbang": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep-gpu": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": true,
+     "v81l": null
+    }
+   },
+   "mua": {
+    "muot": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "canbang": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep-gpu": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": true,
+     "v81l": null
+    }
+   },
+   "tuyet": {
+    "muot": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "canbang": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep-gpu": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": true,
+     "v81l": null
+    }
+   }
+  },
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ "phone": {
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "scenes": {
+   "trua": {
+    "muot": {
+     "fps": 60.3,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "canbang": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    }
+   },
+   "hoanghon": {
+    "muot": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "canbang": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    }
+   },
+   "dem": {
+    "muot": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "canbang": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    }
+   },
+   "mua": {
+    "muot": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "canbang": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep": {
+     "fps": 60.1,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    }
+   },
+   "tuyet": {
+    "muot": {
+     "fps": 60.3,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "canbang": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    },
+    "dep": {
+     "fps": 60.2,
+     "worst": 17,
+     "gpu": false,
+     "v81l": null
+    }
+   }
+  },
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ }
+}
