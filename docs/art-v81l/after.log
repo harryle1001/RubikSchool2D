@@ -1,0 +1,16 @@
+desktop GPU: ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)
+desktop trua muot {"fps":152.7,"worst":18,"gpu":false,"v81l":{"ms":0.05,"rain":0,"snow":0,"leaf":15,"ff":0,"lights":0,"lut":false,"mul":"","tier":"Mượt"}}
+desktop trua canbang {"fps":139.4,"worst":26,"gpu":false,"v81l":{"ms":0.08,"rain":0,"snow":0,"leaf":23,"ff":0,"lights":0,"lut":false,"mul":"","tier":"Cân bằng"}}
+desktop trua dep {"fps":160.6,"worst":26,"gpu":false,"v81l":{"ms":0.12,"rain":0,"snow":0,"leaf":49,"ff":0,"lights":0,"lut":false,"mul":"","tier":"Đẹp"}}
+desktop trua dep-gpu {"fps":122.2,"worst":36,"gpu":true,"v81l":{"ms":0.17,"rain":0,"snow":0,"leaf":46,"ff":0,"lights":0,"lut":true,"mul":"","tier":"Đẹp + GPU"}}
+desktop hoanghon muot {"fps":164.3,"worst":25,"gpu":false,"v81l":{"ms":0.09,"rain":0,"snow":0,"leaf":15,"ff":0,"lights":0,"lut":true,"mul":"","tier":"Mượt"}}
+desktop hoanghon canbang {"fps":129.6,"worst":35,"gpu":false,"v81l":{"ms":0.13,"rain":0,"snow":0,"leaf":26,"ff":0,"lights":0,"lut":true,"mul":"rgb(255,216,214)","tier":"Cân bằng"}}
+desktop hoanghon dep {"fps":116.7,"worst":30,"gpu":false,"v81l":{"ms":0.14,"rain":0,"snow":0,"leaf":46,"ff":0,"lights":0,"lut":true,"mul":"rgb(255,216,214)","tier":"Đẹp"}}
+desktop hoanghon dep-gpu {"fps":129.1,"worst":28,"gpu":true,"v81l":{"ms":0.2,"rain":0,"snow":0,"leaf":47,"ff":0,"lights":0,"lut":true,"mul":"rgb(255,216,214)","tier":"Đẹp + GPU"}}
+desktop dem muot {"fps":143.1,"worst":30,"gpu":false,"v81l":{"ms":0.11,"rain":0,"snow":0,"leaf":16,"ff":0,"lights":0,"lut":true,"mul":"rgb(255,216,214)","tier":"Mượt"}}
+desktop dem canbang {"fps":83.7,"worst":42,"gpu":false,"v81l":{"ms":0.15,"rain":0,"snow":0,"leaf":22,"ff":5,"lights":0,"lut":true,"mul":"rgb(228,240,255)","tier":"Cân bằng"}}
+desktop dem dep {"fps":104.3,"worst":38,"gpu":false,"v81l":{"ms":0.26,"rain":0,"snow":0,"leaf":45,"ff":11,"lights":0,"lut":true,"mul":"rgb(228,240,255)","tier":"Đẹp"}}
+desktop dem dep-gpu {"fps":93.2,"worst":54,"gpu":true,"v81l":{"ms":0.15,"rain":0,"snow":0,"leaf":46,"ff":11,"lights":0,"lut":true,"mul":"rgb(228,240,255)","tier":"Đẹp + GPU"}}
+desktop mua muot {"fps":143.1,"worst":29,"gpu":false,"v81l":{"ms":0.04,"rain":44,"snow":0,"leaf":0,"ff":0,"lights":0,"lut":true,"mul":"rgb(228,240,255)","tier":"Mượt"}}
+desktop mua canbang {"fps":172.2,"worst":16,"gpu":false,"v81l":{"ms":0.08,"rain":75,"snow":0,"leaf":0,"ff":0,"lights":0,"lut":true,"mul":"rgb(255,237,211)","tier":"Cân bằng"}}
+desktop mua dep {"fps":154.8,"worst":16,"gpu":false,"v81l":{"ms":0.06,"rain":119,"snow":0,"leaf":0,"ff":0,"lights":0,"lut":true,"mul":"rgb(255,237,211)","tier":"Đẹp"}}

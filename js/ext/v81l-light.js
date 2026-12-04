@@ -106,15 +106,16 @@ function v81lTimeW(t){
 }
 function v81lRainK(){ const w = typeof weather === 'string' ? weather : 'nang';
   return {mua:1, muaphun:.55, bao:1, sieubao:1, samset:.9, loc:.8, muada:.7, suongmu:.6, tuyet:.5, baotuyet:.8}[w] || 0; }
-// màu nhân tổng hợp cho canvas 2D (không tính đêm — lớp tối v25 lo phần đêm)
+// màu nhân tổng hợp cho canvas 2D. Đêm: v76t cố ý giữ đêm sáng (lớp tối v25 chỉ còn 40%) → thêm tông xanh đêm nhẹ
+// (nhân, không phủ mờ) để có không khí đêm mà không tối om.
 function v81lMul2D(W, rk){
   const m = [1, 1, 1]; const add = (key, w) => { if(w <= 0) return; const K = V81L_KEYS[key][0]; for(let i = 0; i < 3; i++) m[i] += (K[i] - 1)*w; };
-  add('dawn', W.dawn); add('gold', W.gold); add('dusk', W.dusk); add('over', rk*.7*(1 - W.night)); return m;
+  add('dawn', W.dawn); add('gold', W.gold); add('dusk', W.dusk); add('night', W.night*.75); add('over', rk*.7*(1 - W.night)); return m;
 }
 // lớp phủ màu giờ cho bậc Mượt (gộp vào lớp phủ mùa — không tốn thêm lượt tô)
 function v81lTint0(W){
-  let best = 'gold', bw = W.gold; if(W.dawn > bw){ best = 'dawn'; bw = W.dawn; } if(W.dusk > bw){ best = 'dusk'; bw = W.dusk; }
-  if(bw < .03) return null; const c = V81L_RGB[best === 'dawn' ? 29 : best === 'gold' ? 27 : 25], a = Math.round(bw*(best === 'dusk' ? .11 : .09)*200)/200;
+  let best = 'gold', bw = W.gold; if(W.dawn > bw){ best = 'dawn'; bw = W.dawn; } if(W.dusk > bw){ best = 'dusk'; bw = W.dusk; } if(W.night > bw){ best = 'night'; bw = W.night; }
+  if(bw < .03) return null; const c = V81L_RGB[{dawn:29, gold:27, dusk:25, night:21}[best]], a = Math.round(bw*({dusk:.11, night:.07}[best] || .09)*200)/200;
   return `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 }
 

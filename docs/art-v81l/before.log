@@ -1,0 +1,46 @@
+desktop GPU: ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)
+desktop trua muot {"fps":261.1,"worst":17,"gpu":false,"v81l":null}
+desktop trua canbang {"fps":242.2,"worst":22,"gpu":false,"v81l":null}
+desktop trua dep {"fps":232,"worst":20,"gpu":false,"v81l":null}
+desktop trua dep-gpu {"fps":212.8,"worst":23,"gpu":true,"v81l":null}
+desktop hoanghon muot {"fps":255.1,"worst":27,"gpu":false,"v81l":null}
+desktop hoanghon canbang {"fps":254.7,"worst":23,"gpu":false,"v81l":null}
+desktop hoanghon dep {"fps":246.7,"worst":22,"gpu":false,"v81l":null}
+desktop hoanghon dep-gpu {"fps":226.3,"worst":24,"gpu":true,"v81l":null}
+desktop dem muot {"fps":238,"worst":13,"gpu":false,"v81l":null}
+desktop dem canbang {"fps":222.8,"worst":30,"gpu":false,"v81l":null}
+desktop dem dep {"fps":209.7,"worst":25,"gpu":false,"v81l":null}
+desktop dem dep-gpu {"fps":197.3,"worst":24,"gpu":true,"v81l":null}
+desktop mua muot {"fps":196.3,"worst":25,"gpu":false,"v81l":null}
+desktop mua canbang {"fps":209.6,"worst":24,"gpu":false,"v81l":null}
+desktop mua dep {"fps":209.6,"worst":23,"gpu":false,"v81l":null}
+desktop mua dep-gpu {"fps":208.2,"worst":26,"gpu":true,"v81l":null}
+desktop thu muot {"fps":208.6,"worst":26,"gpu":false,"v81l":null}
+desktop thu canbang {"fps":192.7,"worst":27,"gpu":false,"v81l":null}
+desktop thu dep {"fps":183.8,"worst":22,"gpu":false,"v81l":null}
+desktop thu dep-gpu {"fps":165.8,"worst":32,"gpu":true,"v81l":null}
+desktop tuyet muot {"fps":178.2,"worst":24,"gpu":false,"v81l":null}
+desktop tuyet canbang {"fps":186.3,"worst":29,"gpu":false,"v81l":null}
+desktop tuyet dep {"fps":201.9,"worst":26,"gpu":false,"v81l":null}
+desktop tuyet dep-gpu {"fps":195.5,"worst":14,"gpu":true,"v81l":null}
+desktop lỗi console: 0 []
+phone GPU: ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)
+phone trua muot {"fps":27.4,"worst":82,"gpu":false,"v81l":null}
+phone trua canbang {"fps":30.3,"worst":71,"gpu":false,"v81l":null}
+phone trua dep {"fps":27.3,"worst":82,"gpu":false,"v81l":null}
+phone hoanghon muot {"fps":20.4,"worst":133,"gpu":false,"v81l":null}
+phone hoanghon canbang {"fps":26.9,"worst":80,"gpu":false,"v81l":null}
+phone hoanghon dep {"fps":19.7,"worst":153,"gpu":false,"v81l":null}
+phone dem muot {"fps":20.4,"worst":129,"gpu":false,"v81l":null}
+phone dem canbang {"fps":15.5,"worst":111,"gpu":false,"v81l":null}
+phone dem dep {"fps":25.3,"worst":84,"gpu":false,"v81l":null}
+phone mua muot {"fps":24.5,"worst":88,"gpu":false,"v81l":null}
+phone mua canbang {"fps":32.1,"worst":73,"gpu":false,"v81l":null}
+phone mua dep {"fps":26.8,"worst":81,"gpu":false,"v81l":null}
+phone thu muot {"fps":25.4,"worst":95,"gpu":false,"v81l":null}
+phone thu canbang {"fps":30.8,"worst":87,"gpu":false,"v81l":null}
+phone thu dep {"fps":18.5,"worst":185,"gpu":false,"v81l":null}
+phone tuyet muot {"fps":22.4,"worst":100,"gpu":false,"v81l":null}
+phone tuyet canbang {"fps":13.5,"worst":137,"gpu":false,"v81l":null}
+phone tuyet dep {"fps":9,"worst":209,"gpu":false,"v81l":null}
+phone lỗi console: 0 []
