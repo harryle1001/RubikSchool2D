@@ -16,7 +16,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await sleep(5000);
   if (process.argv[3] === 'list') { console.log(await page.evaluate(() => window.__dbg('JSON.stringify({CX:V46L.CX,CY:V46L.CY,IS:V46L.ISLAND,GR:V46L.GRASS,season,weather,Z:V46.Z.map(z=>[z.id,Math.round((z.n.x0+z.n.x1)/2),Math.round((z.n.y0+z.n.y1)/2)])})'))); await b.close(); return; }
   for (let k = 0; k < 6; k++) { await page.evaluate(() => { [...document.querySelectorAll('button')].filter(b => /Bỏ qua|Đóng|Để sau|Không/.test(b.textContent) && b.offsetParent).forEach(b => b.click()); }); await page.keyboard.press('Escape'); await sleep(500); }
-  const S = JSON.parse(fs.readFileSync(path.join(__dirname, 'v80-spots.json'), 'utf8'));
+  const S = JSON.parse(fs.readFileSync(process.env.SPOTS || path.join(__dirname, 'v80-spots.json'), 'utf8'));
   await page.evaluate(() => window.__dbg('const __r0 = render; render = function(){ if(window.__L){ cam.x = window.__L[0]; cam.y = window.__L[1]; cam.z = window.__L[2]; } return __r0.apply(this, arguments); }; 1'));
   await page.evaluate(() => window.__dbg('try{ weather="nang"; }catch(e){} 1'));
   for (let i = 0; i < S.length; i++) { const s = S[i];

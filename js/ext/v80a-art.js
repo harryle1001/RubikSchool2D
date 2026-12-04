@@ -17,10 +17,11 @@ const V80A_OTHER = 0, V80A_WATER = 1, V80A_STONE = 2, V80A_SAND = 3, V80A_DIRT =
 const V80A_DZ = [0, [255, 40], [24, 26], [60, 30], [24, 26], [18, 16], [48, 30]];
 
 function v80aHex(h){ return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+// trắng/xám ấm (mép ván cầu…, r > b + 2) → cát, không phải tuyết
 function v80aClass(r, g, b){
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = .299*r + .587*g + .114*b, s = mx ? (mx - mn)/mx : 0;
   let h = 0; if(mx !== mn){ const d = mx - mn; h = mx === r ? ((g - b)/d + 6) % 6 : mx === g ? (b - r)/d + 2 : (r - g)/d + 4; h *= 60; }
-  if(s < .16){ if(l > 196) return r > b + 8 ? V80A_SAND : V80A_SNOW; if(l > 72) return V80A_STONE; return V80A_OTHER; }
+  if(s < .16){ if(l > 196) return r > b + 2 ? V80A_SAND : V80A_SNOW; if(l > 72) return V80A_STONE; return V80A_OTHER; }
   if(h >= 168 && h < 250 && b > 80 && s > .22) return V80A_WATER;
   if(h >= 56 && h < 165 && s > .2 && l > 55) return V80A_GRASS;
   if(h >= 18 && h < 56 && s < .62){ if(l > 176) return V80A_SAND; if(l > 64) return V80A_DIRT; }
@@ -96,6 +97,11 @@ function v80aStrip(S, rows){
   const lv = V80A.lv, lut = V80A.lut; for(let i = 0; i < N; i++){ const p = u[i]; lv[i] = lut[((p & 0xf8) << 7) | ((p >> 6) & 0x3e0) | ((p >> 19) & 31)]; }
   let lvx = lv; if(S.a >= .4 && S.WZ && (S.WZ === true || S.WZ.sea)){   // chỉ uốn ở ô có nước (biển, hồ); đường mòn hẹp giữa đảo giữ nguyên
     if(!V80A.lw || V80A.lw.length < N) V80A.lw = new Uint16Array(V80A.lv.length); v80aWarp(S, lv, V80A.lw, ra, RH); lvx = V80A.lw; }
+  // viền trắng vẽ tay quanh hồ/ao (6–8px) → nước: mép hồ chỉ còn 1 đường bờ sạch
+  if(S.WZ && S.WZ !== true && !S.WZ.sea && !S.dong && S.a >= .4){ const WA = V80A_WATER, wv = (WA << 8) | (S.mode[WA] & 255);
+    for(let i = 0; i < N; i++){ const p = u[i]; if((p & 255) < 236 || ((p >> 8) & 255) < 236 || ((p >> 16) & 255) < 230 || p >>> 24 < 255) continue;
+      const x = i % W; let hit = 0; for(let d = 1; d <= 9 && !hit; d++) if((i - d*W >= 0 && (lvx[i - d*W] >> 8) === WA) || (i + d*W < N && (lvx[i + d*W] >> 8) === WA) || (x >= d && (lvx[i - d] >> 8) === WA) || (x + d < W && (lvx[i + d] >> 8) === WA)) hit = 1;
+      if(hit){ lvx[i] = wv; u[i] = 0xffe0a34b; } } }
   const {mode, ramps, texs, bases, ns, dz0, dz1, texOn, dong, WZ, pr, colW, colC, inv} = S, PU = V80A.palU, near = V80A.near, e = S.M[4], f = S.M[5], px0 = S.px0, py0 = S.py0;
   const PR = V80A.prof, G = V80A_GRASS, edgeOn = S.a >= .4, palK = V80A.palK;
   for(let y = y0 - ra; y < y1 - ra; y++){
