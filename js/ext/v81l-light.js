@@ -232,7 +232,7 @@ const V81L_WK = ['rain', 'snow', 'leaf', 'ff'];
 // số hạt mong muốn theo bậc × cường độ × hệ số máy chậm / giảm chuyển động
 function v81lWant(cap, w){ return Math.round(cap[V81L.q]*w*V81L.fk); }
 // số hạt sinh khung này: tối đa phần thiếu; hạt mưa sống ~0,2 s → cần sinh ~5 lần trần mỗi giây
-function v81lSpawnN(kind, n){ const dt = V81L.sdt, miss = n - V81L.cnt[kind]; if(miss <= 0) return 0; return Math.min(miss, Math.max(1, Math.ceil(n*dt*6))); }
+function v81lSpawnN(kind, n){ const dt = V81L.sdt, c = V81L.cnt, miss = n - c[kind] - (kind === V81L_K.SNOW ? c[V81L_K.SNOWLIE] : kind === V81L_K.LEAF || kind === V81L_K.PETAL ? c[V81L_K.LEAFLIE] : 0); if(miss <= 0) return 0; return Math.min(miss, Math.max(1, Math.ceil(n*dt*6))); }
 function v81lStep(V, dt){
   const q = V81L.q, wx = V81L.wx, T = V81L.tg, kT = 1 - Math.exp(-dt*1000/V81L_MS[3]);
   for(let i = 0; i < 4; i++){ const k = V81L_WK[i]; wx[k] += (T[k] - wx[k])*kT; }
@@ -262,7 +262,7 @@ function v81lStep(V, dt){
       if(P.y[i] >= P.gy[i]){ P.k[i] = V81L_K.SNOWLIE; V81L.cnt[k]--; V81L.cnt[V81L_K.SNOWLIE]++; P.t[i] = 1.6 + Math.random()*1.6; P.y[i] = P.gy[i]; } }
     else if(k === V81L_K.LEAF || k === V81L_K.PETAL){ P.s[i] += dt*(3 + (P.vx[i] > 40 ? 2 : 0)); P.x[i] += (P.vx[i] + Math.sin(P.s[i]*.62)*22)*dt; P.y[i] += P.vy[i]*dt*(.7 + .3*Math.abs(Math.sin(P.s[i]*.5)));
       if(P.y[i] >= P.gy[i]){ P.k[i] = V81L_K.LEAFLIE; V81L.cnt[k]--; V81L.cnt[V81L_K.LEAFLIE]++; P.t[i] = 2.6 + Math.random()*1.6; P.y[i] = P.gy[i]; P.vx[i] = k; } }
-    else { P.t[i] -= dt; if(P.t[i] <= 0){ v81lKill(i); continue; } if(k === V81L_K.SPLAT){ P.vy[i] += 300*dt; P.x[i] += P.vx[i]*dt; P.y[i] += P.vy[i]*dt; } } }
+    else { P.t[i] -= dt*((k === V81L_K.SNOWLIE && T.snow === 0) || (k === V81L_K.LEAFLIE && T.leaf === 0) ? 4 : 1); if(P.t[i] <= 0){ v81lKill(i); continue; } if(k === V81L_K.SPLAT){ P.vy[i] += 300*dt; P.x[i] += P.vx[i]*dt; P.y[i] += P.vy[i]*dt; } } }
   // đom đóm (pool riêng, vẽ sau lớp tối)
   const nf = want(V81L_CAP.ff, wx.ff); let F = V81L.FF; if(!F) F = V81L.FF = {x:new Float32Array(48), y:new Float32Array(48), p:new Float32Array(48), n:0};
   while(F.n < nf && F.n < 48){ const i = F.n++; F.x[i] = V.x0 + Math.random()*ww; F.y[i] = V.y0 + Math.random()*hh; F.p[i] = Math.random()*60; }
@@ -274,7 +274,7 @@ function v81lStep(V, dt){
 function v81lDrawP(V){
   const g = ctx, P = V81L.P, S = v81lSpr(), q = V81L.q; if(!P.n && V81L.wx.acc < .02) return;
   // tuyết đọng trên đảo (Cân bằng/Đẹp, khi không có GPU — GPU tự vẽ tuyết đọng)
-  if(q > 0 && !V81L.gpu && V81L.wx.acc > .02 && typeof V46L === 'object'){ const lv = Math.min(3, Math.floor(V81L.wx.acc*4)), pat = S.snowP || (S.snowP = []);
+  if(q > 0 && V81L.wx.acc > .02 && typeof V46L === 'object'){ const lv = Math.min(3, Math.floor(V81L.wx.acc*4)), pat = S.snowP || (S.snowP = []);
     if(!pat[lv]) pat[lv] = g.createPattern(S.snowT[lv], 'repeat');
     g.save(); g.beginPath(); g.arc(V46L.CX, V46L.CY, V46L.ISLAND - 40, 0, 6.2832); g.clip(); g.globalAlpha = Math.min(1, .4 + V81L.wx.acc); g.fillStyle = pat[lv]; g.fillRect(V.x0, V.y0, V.x1 - V.x0, V.y1 - V.y0); g.restore(); }
   // vệt mưa: 1 đường gộp, 1 lần vẽ (nước nhạt #8fd3f4)
@@ -288,7 +288,7 @@ function v81lDrawP(V){
         g.moveTo(P.x[i] + r, P.y[i]); g.ellipse(P.x[i], P.y[i], r, r*.42, 0, 0, 6.2832); }
       g.stroke(); } }
   // giọt bắn
-  if(V81L.cnt[V81L_K.SPLAT]){ g.fillStyle = V81L_HEX[19]; for(let i = 0; i < P.n; i++) if(P.k[i] === V81L_K.SPLAT) g.fillRect(Math.round(P.x[i]), Math.round(P.y[i]), 1, 1); }
+  if(V81L.cnt[V81L_K.SPLAT]){ g.fillStyle = V81L_HEX[19]; for(let i = 0; i < P.n; i++) if(P.k[i] === V81L_K.SPLAT) g.fillRect(Math.round(P.x[i]), Math.round(P.y[i]), 2, 2); }
   // tuyết rơi + tuyết nằm (mờ dần 424 ms cuối)
   if(V81L.cnt[V81L_K.SNOW] || V81L.cnt[V81L_K.SNOWLIE]){
     for(let i = 0; i < P.n; i++){ const k = P.k[i]; if(k !== V81L_K.SNOW && k !== V81L_K.SNOWLIE) continue; const s = q === 2 && (i & 3) === 0 ? 3 : 2;
@@ -319,7 +319,8 @@ function v81lSun(W, rk){
   const se = typeof season === 'string' ? season : 'ha', t = typeof clock === 'number' ? clock : 720;
   const k = (W.gold*.62 + W.dusk*.38 + (se === 'thu' ? .24*v81lSm(780, 900, t)*(1 - W.night) : 0))*(1 - rk)*(1 - W.night);
   if(k < .02) return; const S = V81L.spr, g = ctx; g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.imageSmoothingEnabled = false;
-  g.globalAlpha = Math.min(.8, k*.95); g.drawImage(S.sun, 0, 0, Math.round(cw*.5), Math.round(ch*.62)); g.restore(); }
+  const sc = Math.max(2, Math.round(Math.min(cw*.62/160, ch*.5/120)));   // bội nguyên ≥ 2: chấm Bayer vuông, khớp lưới điểm ảnh
+  g.globalAlpha = Math.min(.8, k*.95); g.drawImage(S.sun, 0, 0, 160*sc, 120*sc); g.restore(); }
 function v81lNight(V){
   const g = ctx, q = V81L.q, t = typeof clock === 'number' ? clock : 720, W = v81lTimeW(t), nk = Math.max(W.night, W.dusk*.6);
   if(nk < .05) return 0; const S = v81lSpr(), rt = typeof realT === 'number' ? realT : 0, rm = v81lRM(); let nl = 0;
@@ -327,10 +328,10 @@ function v81lNight(V){
   // quầng màu các nguồn sáng đăng ký (GPU tự vẽ quầng bằng lượt đèn của v78w → bỏ ở đây)
   V81L.nk = nk; nl = v81lEachLight(V, V81L.gpu ? v81lNoop : v81lHalo);
   // vũng sáng dưới chân đèn đường đảo (Cân bằng/Đẹp); ~6% số đèn chập chờn
-  if(q > 0 && !V81L.gpu && typeof V46T === 'object' && V46T.lamps){ const on = typeof v25Ramp === 'function' ? v25Ramp(t, 1080, 330) : W.night, A = V46T.lamps; let n = 0;
+  if(typeof V46T === 'object' && V46T.lamps){ const on = typeof v25Ramp === 'function' ? v25Ramp(t, 1080, 330) : W.night, A = V46T.lamps; let n = 0;
     if(on > 0) for(let j = 0; j < A.length; j++){ const x = A[j][0], y = A[j][1]; if(x < V.x0 - 60 || x > V.x1 + 60 || y < V.y0 - 40 || y > V.y1 + 40) continue;
       const h = v81lHash(x, y), fl = h < .06 && !rm ? (Math.sin(rt*17 + h*90) > .2 ? 1 : .45) : 1;
-      g.globalAlpha = .46*on*nk*fl; g.drawImage(S.pool, x - 72, y - 16, 144, 48); if(++n >= (q === 2 ? 64 : 32)) break; } }
+      g.globalAlpha = .46*on*nk*fl; g.drawImage(S.pool, x - 72, y - 16, 144, 48); if(++n >= (q === 2 ? 64 : q === 1 ? 32 : 16)) break; } }
   // đom đóm (canvas; GPU có đom đóm riêng trong shader)
   const F = V81L.FF; if(F && F.n && !V81L.gpu){
     for(let i = 0; i < F.n; i++){ const b = .5 + .5*Math.sin(F.p[i]*2.6 + i*1.7); if(b < .15) continue; g.globalAlpha = b*nk; g.drawImage(S.ff, Math.round(F.x[i]) - 6, Math.round(F.y[i]) - 6); } }
