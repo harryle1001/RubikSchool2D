@@ -79,10 +79,10 @@ function tile(mat, v, frame){
     let k = b; if(nz + d*.32 > hi) k = b + 1; else if(nz - d*.32 < lo) k = b - 1; put(x, y, k); }
   const r = rng(seed*31 + 7);
   if(mat === 'grass' || mat === 'grassThu'){   // ngọn cỏ: sáng ở trên, tối ở dưới (nắng trên-trái)
-    const nb = v < 2 ? 2 : 1; for(let i = 0; i < nb; i++){ const x = 3 + (r()*(T - 7))|0, y = 3 + (r()*(T - 7))|0; put(x, y, b + 1); put(x, y + 1, b + 1); }
+    const nb = v === 0 ? 2 : 1; for(let i = 0; i < nb; i++){ const x = 3 + (r()*(T - 7))|0, y = 3 + (r()*(T - 7))|0; put(x, y, b + 1); put(x, y + 1, b + 1); }
   }
   if(mat === 'dirt'){ for(let i = 0; i < 7 + v; i++){ const x = r()*T|0, y = r()*T|0; put(x, y, b + 1); put(x + 1, y, b + 1); put(x, y + 1, b - 1); put(x + 1, y + 1, b - 2); } }
-  if(mat === 'sand'){ for(let i = 0; i < 2 - (v >> 1); i++){ const x = r()*T|0, y = r()*T|0; put(x, y, b - 1); put(x + 1, y, b + 1); } }
+  if(mat === 'sand'){ for(let i = 0; i < (v === 0 ? 1 : 0); i++){ const x = r()*T|0, y = r()*T|0; put(x, y, b - 1); put(x + 1, y, b + 1); } }
   if(mat === 'snow'){ for(let i = 0; i < 6; i++){ const x = r()*T|0, y = r()*T|0; put(x, y, b + 1); put(x + 1, y, b + 1); put(x, y + 1, b - 1); } }
   if(mat === 'stone'){   // đá lát: lưới 4×4 lệch nhẹ, mạch vữa tối, mặt đá sáng trên-trái
     const C = 4, s = T/C, pts = []; for(let j = 0; j < C; j++) for(let i = 0; i < C; i++) pts.push([i*s + s/2 + (hash(i, j, seed) - .5)*s*.45 + (j % 2)*s*.5, j*s + s/2 + (hash(j, i, seed + 1) - .5)*s*.4]);
@@ -206,7 +206,7 @@ const ROOF = {red:['r0', 'r0', 'r1', 'a1'], blue:['w0', 'w1', 'w2', 'w3'], green
 function house(rc, shop, st){
   st = st || 0; const s = new Spr(98, 104), R = ROOF[rc], top = st === 2 ? 22 : 10;
   for(let y = top; y <= 50; y++){ const ins = Math.round((50 - y)*.28), x0 = 4 + ins, x1 = 94 - ins, row = (y - top) % 7;
-    for(let x = x0; x <= x1; x++){ let k = row === 6 ? 1 : row === 0 ? 3 : 2; if(row !== 6 && ((x + ((y - top)/7|0)*4) % 9 === 0)) k = 1; if(x < 30 && k === 2 && dith(x, y) < .35) k = 3; if(x > 72 && k === 2 && dith(x, y) < .3) k = 1; s.set(x, y, R[k]); } }
+    for(let x = x0; x <= x1; x++){ let k = row === 6 ? 1 : row === 0 ? 3 : 2; if(row !== 6 && ((x + ((y - top)/7|0)*6) % 16 === 0)) k = 1; if(k === 2 && x < 24) k = 3; else if(k === 2 && x > 76) k = 1; s.set(x, y, R[k]); } }   // mái sáng bên trái, tối bên phải (không chấm caro)
   s.rect(4, 51, 91, 3, R[0]); if(st !== 2){ s.rect(70, 12, 8, 14, 't1'); s.rect(70, 12, 2, 14, 't2'); s.rect(69, 11, 10, 2, 't0'); }
   if(st === 1){ s.blob(49, 32, 7, 7, ['e0', 'e1', 'e2', 'e3']); s.blob(49, 32, 5, 5, ['w1', 'w2', 'w3', 'w3']); }   // cửa sổ tròn trên mái
   for(let y = 54; y <= 99; y++) for(let x = 10; x <= 88; x++){ const brick = (y - 54) % 8 === 7 || ((x + (((y - 54) >> 3) % 2)*6) % 12 === 0 && (y - 54) % 8 !== 7); s.set(x, y, x === 10 ? 'n3' : x >= 86 ? 's1' : brick && dith(x, y) < .6 ? 's2' : 's3'); }
