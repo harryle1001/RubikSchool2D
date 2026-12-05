@@ -85,6 +85,7 @@ function v46DrawRaw(a){
   ctx.save(); ctx.translate(Math.round(P[0] - 1605), Math.round(P[1] - 400)); try { drawPerson(a); } catch(e){} ctx.restore(); a.x = ox; a.y = oy;
 }
 function v46Shore(VBn){
+  if(typeof V80A === 'object' && V80A.ok) return;   // v82: atlas v80 vẽ bọt theo mép bờ uốn lượn → bỏ chấm bọt trên vòng tròn bờ cũ (vạch thẳng)
   const L = V46L, C = [L.CX, L.CY], w = WEATHERS[weather], amp = 6 + w.wind*8, R0 = L.ISLAND, z = V46.ZI.harbor.n;
   const cxA = Math.max(VBn.x0, C[0] - R0 - 40), cxB = Math.min(VBn.x1, C[0] + R0 + 40); if(cxA >= cxB) return;
   ctx.fillStyle = 'rgba(255,255,255,.7)';

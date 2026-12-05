@@ -19,7 +19,7 @@ function v82aPixelize(c, opt){
   try {
     const g = c.getContext('2d'), W = c.width, H = c.height, im = g.getImageData(0, 0, W, H), u = new Uint32Array(im.data.buffer), PU = V80A.palU, near = V80A.near;
     const a = new Uint8Array(W*H);
-    for(let i = 0; i < W*H; i++){ const p = u[i], al = p >>> 24; if(al < 96){ u[i] = 0; continue; } a[i] = 1;
+    for(let i = 0; i < W*H; i++){ const p = u[i], al = p >>> 24; if(al < 200) continue; a[i] = 1;   // bán trong suốt (bóng đổ, quầng đèn đêm) → giữ nguyên, không đặc hoá
       const r = p & 255, gg = (p >> 8) & 255, b = (p >> 16) & 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
       if(WR && mx - mn < 40 && mx > 90){ const l = (r*.3 + gg*.59 + b*.11 - 90)/165; u[i] = WR[Math.max(0, Math.min(5, Math.round(l*5)))]; continue; }
       u[i] = PU[near[((p & 0xf8) << 7) | ((p >> 6) & 0x3e0) | ((p >> 19) & 31)]]; }
@@ -31,7 +31,7 @@ function v82aPixelize(c, opt){
       if((up || lf) && !(dn || rt) && (wide || q[i + 1] === p)) u[i] = v82aMul(p, 1.22);
       else if((dn || rt) && !(up || lf) && (q[i - 1] === p || q[i - W] === p)) u[i] = v82aMul(p, .74); }
     const o = new Uint32Array(u);
-    for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ const i = y*W + x; if(a[i]) continue;
+    for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ const i = y*W + x; if(a[i] || (u[i] >>> 24) >= 20) continue;
       const j = x > 0 && a[i - 1] ? i - 1 : x < W - 1 && a[i + 1] ? i + 1 : y > 0 && a[i - W] ? i - W : y < H - 1 && a[i + W] ? i + W : -1;
       if(j >= 0) o[i] = v82aDark(u[j]); }
     im.data.set(new Uint8Array(o.buffer)); g.putImageData(im, 0, 0);
@@ -55,7 +55,7 @@ function v82aInit(){
   if(typeof v64pSurf === 'function' && typeof V64P === 'object'){ const s0 = v64pSurf, E = new Map(); v64pSurf = function(){ if(!v82aOk()) return s0.apply(this, arguments);
     const G0 = V64P.grid; V64P.grid = E; try { return s0.apply(this, arguments); } finally { V64P.grid = G0; } }; }
   // atlas tải xong sau khi các ảnh đệm đã dựng → dựng lại
-  const t = setInterval(() => { if(!v82aOk()) return; clearInterval(t);
-    try { if(typeof V53C === 'object' && V53C.spr) for(const k in V53C.spr) delete V53C.spr[k]; } catch(e){}
+  const t = setInterval(() => { if(typeof V80A === 'object' && V80A.why){ clearInterval(t); return; } if(!v82aOk()) return; clearInterval(t);
+    try { if(typeof V53C === 'object' && V53C.spr) for(const k in V53C.spr) if(/^(fs|ps|tw)/.test(k)) delete V53C.spr[k]; } catch(e){}
     try { if(typeof V45RC === 'object') V45RC.stKey = ''; } catch(e){} }, 400);
 }

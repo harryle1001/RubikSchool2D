@@ -105,7 +105,7 @@ function v25Dark(d){
     else if(kd === 5){ ctx.drawImage(SPR.cool, sx - r*.45, sy - r*.45, r*.9, r*.9); }
     else if(kd === 6){ ctx.drawImage(SPR.red, sx - r*.4, sy - r*.4, r*.8, r*.8); } }
   // v82: đèn nhỏ quanh người chơi → đêm có chiều sâu, nhân vật luôn dễ thấy
-  try { if(PLAYER && PLAYER.visible && typeof v46Pos === 'function'){ const p = v46Pos(PLAYER), sx = p[0]*s + ox, sy = (p[1] - 16)*s + oy, r = 100*s; ctx.globalAlpha = Math.min(.3, dk*.7); ctx.drawImage(SPR.warm, sx - r, sy - r, r*2, r*2); } } catch(e){}
+  try { if(PLAYER && PLAYER.visible && typeof v46Pos === 'function'){ const p = typeof V46 === 'object' && V46.on && !V46.sky ? v46Pos(PLAYER) : [PLAYER.x, PLAYER.y], sx = p[0]*s + ox, sy = (p[1] - 16)*s + oy, r = 100*s; ctx.globalAlpha = Math.min(.3, dk*.7); ctx.drawImage(SPR.warm, sx - r, sy - r, r*2, r*2); } } catch(e){}
   ctx.restore();
   v25FleetLights(dk); v25Lanterns(); v25BikeLights();
   return true;

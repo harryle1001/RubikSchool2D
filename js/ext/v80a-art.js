@@ -95,13 +95,18 @@ function v80aStrip(S, rows){
   const im = g.getImageData(S.px0, S.py0 + ra, W, RH), u = new Uint32Array(im.data.buffer);
   if(!V80A.lv || V80A.lv.length < N) V80A.lv = new Uint16Array(Math.max(N, 512*72));
   const lv = V80A.lv, lut = V80A.lut; for(let i = 0; i < N; i++){ const p = u[i]; lv[i] = lut[((p & 0xf8) << 7) | ((p >> 6) & 0x3e0) | ((p >> 19) & 31)]; }
-  let lvx = lv; if(S.a >= .4 && S.WZ && (S.WZ === true || S.WZ.sea)){   // chỉ uốn ở ô có nước (biển, hồ); đường mòn hẹp giữa đảo giữ nguyên
+  let lvx = lv; if(S.a >= .4 && S.WZ && !S.noWarp && (S.WZ === true || S.WZ.wv)){   // chỉ uốn ở ô có nước (biển, hồ); đường mòn hẹp giữa đảo giữ nguyên
     if(!V80A.lw || V80A.lw.length < N) V80A.lw = new Uint16Array(V80A.lv.length); v80aWarp(S, lv, V80A.lw, ra, RH); lvx = V80A.lw; }
   // viền trắng vẽ tay quanh hồ/ao (6–8px) → nước: mép hồ chỉ còn 1 đường bờ sạch
   if(S.WZ && S.WZ !== true && !S.WZ.sea && !S.dong && S.a >= .4){ const WA = V80A_WATER, wv = (WA << 8) | (S.mode[WA] & 255);
     for(let i = 0; i < N; i++){ const p = u[i]; if((p & 255) < 236 || ((p >> 8) & 255) < 236 || ((p >> 16) & 255) < 230 || p >>> 24 < 255) continue;
       const x = i % W; let hit = 0; for(let d = 1; d <= 9 && !hit; d++) if((i - d*W >= 0 && (lvx[i - d*W] >> 8) === WA) || (i + d*W < N && (lvx[i + d*W] >> 8) === WA) || (x >= d && (lvx[i - d] >> 8) === WA) || (x + d < W && (lvx[i + d] >> 8) === WA)) hit = 1;
       if(hit){ lvx[i] = wv; u[i] = 0xffe0a34b; } } }
+  // biển: nét mảnh 1–2px (vệt trắng/xám của đường bờ thẳng cũ) nay nằm giữa nước sau khi uốn → nước, chỉ khi bị nước kẹp hai phía
+  else if(S.WZ && (S.WZ === true || S.WZ.sea) && lvx !== lv && S.a >= .4){ const WA = V80A_WATER, wv = (WA << 8) | (S.mode[WA] & 255);
+    for(let i = W; i < N - W; i++){ const m = lvx[i] >> 8; if(m === WA || m === V80A_SAND || m === V80A_GRASS || m === V80A_DIRT) continue;
+      const x = i % W; let h = 0, v = 0; for(let d = 1; d <= 2; d++){ if(x >= d && (lvx[i - d] >> 8) === WA) h |= 1; if(x + d < W && (lvx[i + d] >> 8) === WA) h |= 2; if(i - d*W >= 0 && (lvx[i - d*W] >> 8) === WA) v |= 1; if(i + d*W < N && (lvx[i + d*W] >> 8) === WA) v |= 2; }
+      if(h === 3 || v === 3){ lvx[i] = wv; u[i] = 0xffe0a34b; } } }
   const {mode, ramps, texs, bases, ns, dz0, dz1, texOn, dong, WZ, pr, colW, colC, inv} = S, PU = V80A.palU, near = V80A.near, e = S.M[4], f = S.M[5], px0 = S.px0, py0 = S.py0;
   const PR = V80A.prof, G = V80A_GRASS, edgeOn = S.a >= .4, palK = V80A.palK;
   for(let y = y0 - ra; y < y1 - ra; y++){
@@ -167,9 +172,14 @@ function v80aWarp(S, lv, lw, ra, RH){
   const fade = S.noFade ? () => 1 : (p, n) => Math.max(0, Math.min(1, Math.min(p, n - 1 - p)/64));
   for(let y = 0; y < RH; y++) dxR[y] = Math.round(v80aWarpX(Math.floor((S.py0 + ra + y + .5 - f)*inv))*sc*fade(ra + y, S.H));
   for(let x = 0; x < W; x++) dyC[x] = Math.round(v80aWarpY(Math.floor((S.px0 + x + .5 - e)*inv))*sc*fade(x, W));
+  // v82: độ uốn tăng dần theo bán kính từ GRASS-100 (ra 80px) — hàm của toạ độ thế giới → ô có uốn và ô không uốn luôn khớp nhau
+  const CX = V46L.CX, CY = V46L.CY, R0 = V46L.GRASS - 100, R2 = R0*R0, R2b = (R0 + 80)**2, qx = new Float64Array(W);
+  for(let x = 0; x < W; x++) qx[x] = (Math.floor((S.px0 + x + .5 - e)*inv) - CX)**2;
   for(let y = 0; y < RH; y++){ const row = y*W;
+    const qy = (Math.floor((S.py0 + ra + y + .5 - f)*inv) - CY)**2;
     for(let x = 0; x < W; x++){ const i = row + x, L = lv[i], m = L >> 8; lw[i] = L; if(m !== G && m !== SA && m !== WA) continue;
-      const sx = x + dxR[y], sy = y + dyC[x]; if(sx < 0 || sx >= W || sy < 0 || sy >= RH) continue;
+      const r2 = qx[x] + qy; if(r2 <= R2) continue; const k = r2 >= R2b ? 1 : (Math.sqrt(r2) - R0)/80;
+      const sx = x + Math.round(dxR[y]*k), sy = y + Math.round(dyC[x]*k); if(sx < 0 || sx >= W || sy < 0 || sy >= RH) continue;
       const mj = lv[sy*W + sx] >> 8; if(mj !== m && (mj === G || mj === SA || mj === WA)) lw[i] = (mj << 8) | ref[mj]; } }
 }
 
@@ -181,9 +191,9 @@ function v80aWaterZones(x0, y0, w, h){
   const L = V46L, R = L.ISLAND - 60, cx = L.CX, cy = L.CY, nx = Math.max(x0, Math.min(cx, x0 + w)), ny = Math.max(y0, Math.min(cy, y0 + h));
   const far = Math.max(Math.hypot(x0 - cx, y0 - cy), Math.hypot(x0 + w - cx, y0 - cy), Math.hypot(x0 - cx, y0 + h - cy), Math.hypot(x0 + w - cx, y0 + h - cy));
   if(Math.hypot(nx - cx, ny - cy) > R) return true;
-  const out = {sea:far > R, R2:R*R, cx, cy, r:[]};
+  const out = {sea:far > R, wv:far > L.GRASS - 100, R2:R*R, cx, cy, r:[]};   // wv: ô có phần vòng ngoài (cỏ→cát→biển) cần uốn mép
   V80A_WATERZ.forEach(id => { const z = V46.ZI && V46.ZI[id]; if(!z) return; const n = z.n; if(n.x1 + 20 < x0 || n.x0 - 20 > x0 + w || n.y1 + 20 < y0 || n.y0 - 20 > y0 + h) return; out.r.push([n.x0 - 20, n.y0 - 20, n.x1 + 20, n.y1 + 20]); });
-  return out.sea || out.r.length ? out : null;
+  return out.sea || out.wv || out.r.length ? out : null;
 }
 function v80aInWater(Z, x, y){ if(Z.sea && (x - Z.cx)**2 + (y - Z.cy)**2 > Z.R2) return true; for(const r of Z.r) if(x >= r[0] && x < r[2] && y >= r[1] && y < r[3]) return true; return false; }
 
@@ -232,7 +242,9 @@ function v80aPaintWrap(p0){
     // v82: ô có nước → vẽ rộng thêm V80A_MG mỗi phía vào canvas tạm để uốn bờ có đủ điểm ảnh của ô bên cạnh (bờ liền mạch qua ranh giới ô)
     const T0 = g.getTransform(), a0 = T0.a, Mg = V80A_MG; let tg = g, dst = null;
     const WZ0 = lod < 2 && a0 >= .4 && !T0.b && !T0.c && !V80A.noMg ? v80aWaterZones(x0, y0, w, h) : null;
-    if(WZ0 && (WZ0 === true || WZ0.sea)){
+    // ô biển xa bờ (cách tâm > ISLAND + 600): không có bờ → không cần canvas tạm, không uốn
+    const L46 = V46L, nD = WZ0 ? Math.hypot(Math.max(x0 - L46.CX, 0, L46.CX - x0 - w), Math.max(y0 - L46.CY, 0, L46.CY - y0 - h)) : 0, farSea = WZ0 === true && nD > L46.ISLAND + 600;
+    if(WZ0 && !farSea && (WZ0 === true || WZ0.wv)){
       const tc = document.createElement('canvas'); tc.width = Math.ceil((w + 2*Mg)*a0); tc.height = Math.ceil((h + 2*Mg)*a0);
       tg = tc.getContext('2d', {willReadFrequently:true}); tg.imageSmoothingEnabled = false; tg.setTransform(a0, 0, 0, a0, -(x0 - Mg)*a0, -(y0 - Mg)*a0);
       dst = {g, M:[T0.a, T0.b, T0.c, T0.d, T0.e, T0.f], sx:Math.round(Mg*a0), w:Math.round(w*a0), h:Math.round(h*a0), dx:Math.round(T0.a*x0 + T0.e), dy:Math.round(T0.d*y0 + T0.f)}; }
@@ -240,7 +252,8 @@ function v80aPaintWrap(p0){
     try { if(dst) p0.call(this, tg, x0 - Mg, y0 - Mg, w + 2*Mg, h + 2*Mg, lod); else p0.apply(this, arguments); }
     finally { V80A.hold = false; if(dst) ctx = pc; for(let n = 0; n < held.length; n++) held[n].k = ks[n]; }
     let S = null, it = null;
-    try { S = dst ? v80aPrep(tg, x0 - Mg, y0 - Mg, w + 2*Mg, h + 2*Mg, lod) : v80aPrep(g, x0, y0, w, h, lod); if(S && dst){ S.dst = dst; S.noFade = true; } it = v80aItems(held, ks, x0, y0, w, h, lod, season); } catch(e){ if(!V80A.warned){ V80A.warned = 1; console.warn('v80a prep', e); } }
+    try { S = dst ? v80aPrep(tg, x0 - Mg, y0 - Mg, w + 2*Mg, h + 2*Mg, lod) : v80aPrep(g, x0, y0, w, h, lod); if(S && dst){ S.dst = dst; S.noFade = true; } if(S && farSea) S.noWarp = 1; it = v80aItems(held, ks, x0, y0, w, h, lod, season); } catch(e){ if(!V80A.warned){ V80A.warned = 1; console.warn('v80a prep', e); } }
+    if(dst && !S){ try { v80aCopyBack({g:tg, dst}); } catch(e){} }   // chuẩn bị lỗi → vẫn chép phần giữa canvas tạm về ô thật (ô không bị trống)
     if(V80A.defer && S){ S.it = it; V80A.newJob = S; return; }
     try { if(S){ while(!v80aStrip(S, 128)); V80A.n++; v80aCopyBack(S); } } catch(e){ if(!V80A.warned2){ V80A.warned2 = 1; console.warn('v80a remap', e); } }
     try { v80aProps(g, S ? it.concat(S.extra).sort((p, q) => p[0] - q[0]) : it); } catch(e){}
