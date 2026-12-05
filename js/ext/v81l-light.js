@@ -273,7 +273,7 @@ function v81lStep(V, dt){
 // vẽ hạt (toạ độ thế giới, trước lớp tối → tối theo đêm như mọi vật)
 function v81lDrawP(V){
   const g = ctx, P = V81L.P, S = v81lSpr(), q = V81L.q; if(!P.n && V81L.wx.acc < .02) return;
-  // tuyết đọng trên đảo (Cân bằng/Đẹp, khi không có GPU — GPU tự vẽ tuyết đọng)
+  // tuyết đọng trên đảo (Cân bằng/Đẹp, cả khi bật GPU — lớp tuyết đọng riêng của v78w bị tắt ở v78wEnv để không chồng 2 lớp)
   if(q > 0 && V81L.wx.acc > .02 && typeof V46L === 'object'){ const lv = Math.min(3, Math.floor(V81L.wx.acc*4)), pat = S.snowP || (S.snowP = []);
     if(!pat[lv]) pat[lv] = g.createPattern(S.snowT[lv], 'repeat');
     g.save(); g.beginPath(); g.arc(V46L.CX, V46L.CY, V46L.ISLAND - 40, 0, 6.2832); g.clip(); g.globalAlpha = Math.min(1, .4 + V81L.wx.acc); g.fillStyle = pat[lv]; g.fillRect(V.x0, V.y0, V.x1 - V.x0, V.y1 - V.y0); g.restore(); }
@@ -319,7 +319,8 @@ function v81lSun(W, rk){
   const se = typeof season === 'string' ? season : 'ha', t = typeof clock === 'number' ? clock : 720;
   const k = (W.gold*.62 + W.dusk*.38 + (se === 'thu' ? .24*v81lSm(780, 900, t)*(1 - W.night) : 0))*(1 - rk)*(1 - W.night);
   if(k < .02) return; const S = V81L.spr, g = ctx; g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.imageSmoothingEnabled = false;
-  const sc = Math.max(2, Math.round(Math.min(cw*.62/160, ch*.5/120)));   // bội nguyên ≥ 2: chấm Bayer vuông, khớp lưới điểm ảnh
+  g.setTransform(1, 0, 0, 1, 0, 0);   // vẽ theo điểm ảnh THIẾT BỊ: bội nguyên ≥ 2 → chấm Bayer vuông, khớp lưới kể cả DPR lẻ (1,5; 2,625)
+  const sc = Math.max(2, Math.round(Math.min(cvs.width*.62/160, cvs.height*.5/120)));
   g.globalAlpha = Math.min(.8, k*.95); g.drawImage(S.sun, 0, 0, 160*sc, 120*sc); g.restore(); }
 function v81lNight(V){
   const g = ctx, q = V81L.q, t = typeof clock === 'number' ? clock : 720, W = v81lTimeW(t), nk = Math.max(W.night, W.dusk*.6);
@@ -385,7 +386,9 @@ function v81lInit(){
     const su0 = v78wSetup; v78wSetup = function(){ const r = su0.apply(this, arguments); if(r) try { v81lPatchGpu(); } catch(e){ console.warn('v81l gpu', e); V81L.stat.lut = false; } return r; };
     if(V78W.ok) try { v81lPatchGpu(); } catch(e){ console.warn('v81l gpu', e); }
     if(typeof v78wEnv === 'function'){ const e0 = v78wEnv; v78wEnv = function(){ const E = e0.apply(this, arguments);
-      if(V81L.on && V81L.lut && V78W.P.comp && V78W.P.comp.v81l){ E.g = [1, 1, 1]; E.lift = [0, 0, 0]; E.vib = 0; } return E; }; }
+      if(V81L.on && V81L.lut && V78W.P.comp && V78W.P.comp.v81l){ E.g = [1, 1, 1]; E.lift = [0, 0, 0]; E.vib = 0; }
+      if(V81L.on && V81L.q > 0) V78W.snow = 0;   // tuyết đọng: chỉ 1 lớp (chấm Bayer của v81l)
+      return E; }; }
     if(typeof v78wDraw === 'function'){ const d0 = v78wDraw; v78wDraw = function(){
       try { if(V81L.on) v81lGpuFrame(); else if(V81L.lut && V78W.P.comp && V78W.P.comp.v81l && V81L.lut.k){ V81L.lut.k = 0; V78W.gl.useProgram(V78W.P.comp.p); V78W.gl.uniform1f(V78W.P.comp.u.uLk, 0); V78W.gl.uniform1f(V78W.P.comp.u.uVg, 0); } }
       catch(e){ if(!V81L.e3){ V81L.e3 = 1; console.warn('v81l lut', e); } }
