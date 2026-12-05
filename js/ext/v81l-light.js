@@ -98,25 +98,29 @@ const V81L_KEYS = {
   over: [[.93, .95, 1.0],    [0, .004, .012],       .82, .12]};
 const V81L_SEA = {xuan:[[1.01, .99, 1.01], [.006, 0, .008]], ha:[[1.03, 1.01, .96], [.006, .004, 0]], thu:[[1.05, .99, .9], [.01, .004, -.006]], dong:[[.97, 1, 1.05], [0, .006, .014]]};
 // trọng số 5 mốc theo phút trong ngày (tổng = 1)
+const V81L_TW = {night:0, dawn:0, gold:0, dusk:0, day:1};
 function v81lTimeW(t){
   const night = t < 330 ? 1 : t < 420 ? 1 - v81lSm(330, 420, t) : t < 1080 ? 0 : t < 1140 ? v81lSm(1080, 1140, t) : 1;
   const dawn = v81lSm(330, 362, t)*(1 - v81lSm(392, 452, t)), gold = v81lSm(962, 1012, t)*(1 - v81lSm(1042, 1072, t)), dusk = v81lSm(1040, 1074, t)*(1 - v81lSm(1110, 1150, t));
   const sum = night + dawn + gold + dusk, k = sum > 1 ? 1/sum : 1, day = Math.max(0, 1 - sum);
-  return {night:night*k, dawn:dawn*k, gold:gold*k, dusk:dusk*k, day};
+  const W = V81L_TW; W.night = night*k; W.dawn = dawn*k; W.gold = gold*k; W.dusk = dusk*k; W.day = day; return W;   // dùng lại 1 đối tượng
 }
 function v81lRainK(){ const w = typeof weather === 'string' ? weather : 'nang';
   return {mua:1, muaphun:.55, bao:1, sieubao:1, samset:.9, loc:.8, muada:.7, suongmu:.6, tuyet:.5, baotuyet:.8}[w] || 0; }
-// màu nhân tổng hợp cho canvas 2D. Đêm: v76t cố ý giữ đêm sáng (lớp tối v25 chỉ còn 40%) → thêm tông xanh đêm nhẹ
-// (nhân, không phủ mờ) để có không khí đêm mà không tối om.
+// màu nhân tổng hợp cho canvas 2D. Không tính đêm: từ v81 (main) lớp tối v25 đã NHÂN màu tím-lam (giữ màu, không bẩn),
+// và v76t giữ đêm sáng (40%) → v81l không phủ thêm tông đêm, chỉ thêm quầng đèn / đom đóm sau lớp tối.
+function v81lAddMul(m, key, w){ if(w <= 0) return; const K = V81L_KEYS[key][0]; for(let i = 0; i < 3; i++) m[i] += (K[i] - 1)*w; }
+const V81L_M = [1, 1, 1];
 function v81lMul2D(W, rk){
-  const m = [1, 1, 1]; const add = (key, w) => { if(w <= 0) return; const K = V81L_KEYS[key][0]; for(let i = 0; i < 3; i++) m[i] += (K[i] - 1)*w; };
+  const m = V81L_M; m[0] = m[1] = m[2] = 1; 
   const sun = 1 - rk*.8;   // mưa che nắng: tắt dần tông bình minh / nắng vàng / hoàng hôn
-  add('dawn', W.dawn*sun); add('gold', W.gold*sun); add('dusk', W.dusk*sun); add('night', W.night*.75); add('over', rk*.7*(1 - W.night)); return m;
+  v81lAddMul(m, 'dawn', W.dawn*sun); v81lAddMul(m, 'gold', W.gold*sun); v81lAddMul(m, 'dusk', W.dusk*sun); v81lAddMul(m, 'over', rk*.7*(1 - W.night)); return m;
 }
+const V81L_TCI = {dawn:29, gold:27, dusk:25}, V81L_TA = {dawn:.09, gold:.09, dusk:.11};
 // lớp phủ màu giờ cho bậc Mượt (gộp vào lớp phủ mùa — không tốn thêm lượt tô)
 function v81lTint0(W){
-  let best = 'gold', bw = W.gold; if(W.dawn > bw){ best = 'dawn'; bw = W.dawn; } if(W.dusk > bw){ best = 'dusk'; bw = W.dusk; } if(W.night > bw){ best = 'night'; bw = W.night; }
-  if(bw < .03) return null; const c = V81L_RGB[{dawn:29, gold:27, dusk:25, night:21}[best]], a = Math.round(bw*({dusk:.11, night:.07}[best] || .09)*200)/200;
+  let best = 'gold', bw = W.gold; if(W.dawn > bw){ best = 'dawn'; bw = W.dawn; } if(W.dusk > bw){ best = 'dusk'; bw = W.dusk; }
+  if(bw < .03) return null; const c = V81L_RGB[V81L_TCI[best]], a = Math.round(bw*V81L_TA[best]*200)/200;
   const key = best + a; if(V81L.t0K !== key){ V81L.t0K = key; V81L.t0S = `rgba(${c[0]},${c[1]},${c[2]},${a})`; } return V81L.t0S;   // chuỗi chỉ dựng lại khi đổi
 }
 
