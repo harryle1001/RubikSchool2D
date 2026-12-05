@@ -116,10 +116,11 @@ function v81lMul2D(W, rk){
   const sun = 1 - rk*.8;   // mưa che nắng: tắt dần tông bình minh / nắng vàng / hoàng hôn
   v81lAddMul(m, 'dawn', W.dawn*sun); v81lAddMul(m, 'gold', W.gold*sun); v81lAddMul(m, 'dusk', W.dusk*sun); v81lAddMul(m, 'over', rk*.7*(1 - W.night)); return m;
 }
-const V81L_TCI = {dawn:29, gold:27, dusk:25}, V81L_TA = {dawn:.09, gold:.09, dusk:.11};
+const V81L_TCI = {dawn:29, gold:27, dusk:25, over:15}, V81L_TA = {dawn:.09, gold:.09, dusk:.11, over:.14};
 // lớp phủ màu giờ cho bậc Mượt (gộp vào lớp phủ mùa — không tốn thêm lượt tô)
 function v81lTint0(W){
-  let best = 'gold', bw = W.gold; if(W.dawn > bw){ best = 'dawn'; bw = W.dawn; } if(W.dusk > bw){ best = 'dusk'; bw = W.dusk; }
+  const rk = v81lRainK(), sun = 1 - rk*.8; let best = 'gold', bw = W.gold*sun; if(W.dawn*sun > bw){ best = 'dawn'; bw = W.dawn*sun; } if(W.dusk*sun > bw){ best = 'dusk'; bw = W.dusk*sun; }
+  if(rk*(1 - W.night) > bw){ best = 'over'; bw = rk*(1 - W.night); }   // mưa: u ám xám-lam #4a5066
   if(bw < .03) return null; const c = V81L_RGB[V81L_TCI[best]], a = Math.round(bw*V81L_TA[best]*200)/200;
   const key = best + a; if(V81L.t0K !== key){ V81L.t0K = key; V81L.t0S = `rgba(${c[0]},${c[1]},${c[2]},${a})`; } return V81L.t0S;   // chuỗi chỉ dựng lại khi đổi
 }
@@ -277,7 +278,7 @@ function v81lDrawP(V){
     if(!pat[lv]) pat[lv] = g.createPattern(S.snowT[lv], 'repeat');
     g.save(); g.beginPath(); g.arc(V46L.CX, V46L.CY, V46L.ISLAND - 40, 0, 6.2832); g.clip(); g.globalAlpha = Math.min(1, .4 + V81L.wx.acc); g.fillStyle = pat[lv]; g.fillRect(V.x0, V.y0, V.x1 - V.x0, V.y1 - V.y0); g.restore(); }
   // vệt mưa: 1 đường gộp, 1 lần vẽ (nước nhạt #8fd3f4)
-  if(V81L.cnt[V81L_K.RAIN]){ g.strokeStyle = 'rgba(74,163,224,.78)'; g.lineWidth = q === 0 ? 1 : 1.5; g.beginPath();
+  if(V81L.cnt[V81L_K.RAIN]){ g.strokeStyle = 'rgba(74,163,224,.8)'; g.lineWidth = 1.5; g.beginPath();
     for(let i = 0; i < P.n; i++){ if(P.k[i] !== V81L_K.RAIN) continue; const x = Math.round(P.x[i]) + .5, y = Math.round(P.y[i]); g.moveTo(x, y); g.lineTo(Math.round(x - P.vx[i]*.05) + .5, y - Math.round(P.vy[i]*.05)); }
     g.stroke(); }
   // gợn tròn trên biển — 2 lô theo tuổi (tuyết nhạt rồi nước nhạt)
