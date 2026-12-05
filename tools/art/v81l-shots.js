@@ -44,7 +44,7 @@ const measure = page => page.evaluate(() => new Promise(r => { let n = 0, t0 = p
   }
   async function runScene(dk, page, [sn, min, wx, se]) {
     await page.evaluate(([x, y, se]) => { window.__SE = se; return window.__dbg(`try{ if(season !== '${se}') setSeason('${se}', true); }catch(e){} PLAYER.x=${x}+V46E; PLAYER.y=${y}; PLAYER.v46p=null; PLAYER._z=null; PLAYER.v46t=null; try{ v78sSt().on = false; }catch(e){} try{ for(let i = 1; i <= 6; i++) v78wZoneColor(i, 1, true); }catch(e){} 1`); }, [SPOT.x, SPOT.y, se]);
-    await page.evaluate(a => { window.__L = a; }, [SPOT.x, SPOT.y, SPOT.z, min, wx]); await sleep(3500);   // nướng lại ô nền sau khi đổi mùa
+    await page.evaluate(a => { window.__L = a; }, [SPOT.x, SPOT.y, SPOT.z, min, wx]); await sleep(dk === 'phone' ? 12000 : 3500);   // nướng lại ô nền sau khi đổi mùa (điện thoại CPU ×4 chậm hơn)
     const out = {};
     for (const [tn, q, g] of TIERS) {
       if (dk === 'phone' && g === 'gpu') continue;
